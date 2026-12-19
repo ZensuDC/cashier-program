@@ -1,0 +1,13 @@
+sku,name,price,taxable
+A100,Apple,0.79,no
+A101,Banana,0.25,no
+B200,Whole Milk (1 gal),3.89,no
+B201,Eggs (dozen),4.29,no
+C300,Bread,2.99,no
+D400,Coffee (12 oz),8.49,yes
+D401,Soda 12-pack,6.99,yes
+E500,Chips,3.49,yes
+E501,Candy Bar,1.50,yes
+F600,Paper Towels,5.99,yes
+F601,Dish Soap,3.25,yes
+G700,Notebook,2.00,yes
