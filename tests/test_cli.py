@@ -26,3 +26,12 @@ def test_bad_input_does_not_crash(catalog, capsys):
     assert handle("remove", cart, catalog) is True
     assert handle("quit", cart, catalog) is False
     assert "Error" in capsys.readouterr().out
+
+def test_find_command(catalog, capsys):
+    cart = Cart()
+    handle("find chi", cart, catalog)
+    out = capsys.readouterr().out
+    assert "Chips" in out
+    handle("find xyz", cart, catalog)
+    out = capsys.readouterr().out
+    assert "No matches." in out

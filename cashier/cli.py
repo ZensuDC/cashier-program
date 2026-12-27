@@ -15,6 +15,7 @@ HELP = """
 Commands:
   <code> [qty]         add an item, e.g.  A100   or   A100 3
   list                 show all products
+  find <text>          search for products by name
   remove <code> [qty]  remove an item (all of it if no qty)
   cart                 show the cart
   pay                  take cash payment
@@ -72,6 +73,14 @@ def handle(command: str, cart: Cart, catalog: Catalog) -> bool:
             for p in catalog.all_products():
                 tag = "" if p.taxable else "  (no tax)"
                 print(f"  {p.sku:<6} {p.name:<22} {fmt(p.price):>8}{tag}")
+        elif word == "find":
+            text = " ".join(args)
+            matches = catalog.search(text)
+            for p in matches:
+                tag = "" if p.taxable else "  (no tax)"
+                print(f"  {p.sku:<6} {p.name:<22} {fmt(p.price):>8}{tag}")
+            if not matches:
+                print("No matches.")
         elif word == "remove":
             cart.remove(args[0], int(args[1]) if len(args) > 1 else None)
             show_cart(cart)
