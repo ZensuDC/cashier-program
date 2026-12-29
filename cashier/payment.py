@@ -1,5 +1,6 @@
 """Payments and change-making."""
 
+# takes the cash and works out the change. the total comes from cart.py
 from dataclasses import dataclass, field
 from decimal import Decimal
 
@@ -20,25 +21,32 @@ DENOMINATIONS = [
 ]
 
 
+# our own error for when they don't give enough cash
 class PaymentError(Exception):
     pass
 
 
+# holds the info from one payment: cash given, change, which bills and coins
 @dataclass
 class Payment:
     method: str  # only "cash" for now
+    # tendered = the cash they handed over
     tendered: Decimal
     change: Decimal
     change_breakdown: list[tuple[str, int]] = field(default_factory=list)
 
 
+# figures out which bills and coins to give back
 def make_change(amount: Decimal) -> list[tuple[str, int]]:
     """Break an amount into the fewest bills and coins (greedy works for US currency)."""
     remaining = to_money(amount)
     if remaining < 0:
         raise ValueError("Change cannot be negative")
     breakdown = []
+    # start with the biggest bill and work down
+    # $6.30 = one $5, one $1, a quarter and a nickel
     for name, value in DENOMINATIONS:
+        # how many of this one fit? // drops the leftover part
         count = int(remaining // value)
         if count:
             breakdown.append((name, count))
@@ -46,6 +54,7 @@ def make_change(amount: Decimal) -> list[tuple[str, int]]:
     return breakdown
 
 
+# checks they gave enough, then works out the change
 def pay_cash(total: Decimal, tendered) -> Payment:
     tendered = to_money(tendered)
     if tendered < total:
