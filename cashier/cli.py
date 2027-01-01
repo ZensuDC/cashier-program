@@ -21,6 +21,7 @@ Commands:
   remove <code> [qty]  remove an item (all of it if no qty)
   cart                 show the cart
   pay                  take cash payment
+  void                 cancel the sale and empty the cart
   help                 show this list
   quit                 exit
 """
@@ -99,6 +100,12 @@ def handle(command: str, cart: Cart, catalog: Catalog) -> bool:
             show_cart(cart)
         elif word == "pay":
             checkout(cart)
+        elif word == "void":
+            if cart.is_empty():
+                print("Nothing to void.")
+            else:
+                cart.clear()
+                print("Sale voided.")
         else:
             # Anything else is treated as an item code to scan.
             product = catalog.get(word)

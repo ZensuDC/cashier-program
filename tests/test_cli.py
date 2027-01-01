@@ -35,3 +35,11 @@ def test_find_command(catalog, capsys):
     handle("find xyz", cart, catalog)
     out = capsys.readouterr().out
     assert "No matches." in out
+def test_void_empties_cart(catalog, capsys):
+    cart = Cart()
+
+    handle("A100 2", cart, catalog)
+    handle("void", cart, catalog)
+
+    assert cart.is_empty()
+    assert "Sale voided." in capsys.readouterr().out

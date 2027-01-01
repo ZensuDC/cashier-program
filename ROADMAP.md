@@ -27,8 +27,8 @@ Tip: add a test for every feature. A project with real tests stands out on a res
 ## Next steps
 
 ### Easy
-- [ ] **Search products.** Add a `find <text>` command. Hint: `Catalog.search()` already exists; call it from `handle()` in `cli.py`.
-- [ ] **Void a sale.** Add a `void` command that empties the cart. Hint: `cart.clear()`.
+- [x] **Search products.** Add a `find <text>` command. Hint: `Catalog.search()` already exists; call it from `handle()` in `cli.py`.
+- [x] **Void a sale.** Add a `void` command that empties the cart. Hint: `cart.clear()`.
 - [ ] **More products.** Add 10 more rows to `data/catalog.csv`, including a few tax-free ones.
 - [ ] **Card payments.** Add a `pay_card(total)` function in `payment.py` that charges the exact total with no change, and ask "cash or card?" in `checkout()`.
 
