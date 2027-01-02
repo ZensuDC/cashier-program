@@ -33,8 +33,7 @@ def test_make_change_large_amount():
 
 
 def test_card_charges_exact_total():
-    python -m pytest
-    python -m pytestpayment = pay_card(Decimal("5.00"), "1234123412341234")
+    payment = pay_card(Decimal("5.00"), "1234123412341234")
     assert payment.method == "card"
     assert payment.change == Decimal("0.00")
 
