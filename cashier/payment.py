@@ -29,7 +29,7 @@ class PaymentError(Exception):
 # holds the info from one payment: cash given, change, which bills and coins
 @dataclass
 class Payment:
-    method: str  # only "cash" for now
+    method: str  # "cash" or "card"
     # tendered = the cash they handed over
     tendered: Decimal
     change: Decimal
@@ -61,3 +61,12 @@ def pay_cash(total: Decimal, tendered) -> Payment:
         raise PaymentError(f"Not enough cash: short by ${total - tendered:.2f}")
     change = tendered - total
     return Payment("cash", tendered, change, make_change(change))
+
+
+# checks the card number is 16 digits. card pays the exact total, so no change
+def pay_card(total: Decimal, card_number: str) -> Payment:
+    # people type cards like "1234 5678 1234 5678", so take out the spaces
+    card_number = card_number.replace(" ", "")
+    if len(card_number) != 16 or not card_number.isdigit():
+        raise PaymentError("Card number must be 16 digits")
+    return Payment("card", total, Decimal("0.00"), [])

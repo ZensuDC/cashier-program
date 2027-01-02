@@ -2,7 +2,7 @@ from decimal import Decimal
 
 import pytest
 
-from cashier.payment import PaymentError, make_change, pay_cash
+from cashier.payment import PaymentError, make_change, pay_card, pay_cash
 
 
 def test_cash_change():
@@ -30,3 +30,15 @@ def test_make_change_large_amount():
         ("$5 bill", 1), ("$1 bill", 1), ("quarter", 1), ("dime", 1),
         ("nickel", 1), ("penny", 1),
     ]
+
+
+def test_card_charges_exact_total():
+    python -m pytest
+    python -m pytestpayment = pay_card(Decimal("5.00"), "1234123412341234")
+    assert payment.method == "card"
+    assert payment.change == Decimal("0.00")
+
+
+def test_short_card_number_is_refused():
+    with pytest.raises(PaymentError):
+        pay_card(Decimal("5.00"), "1234")

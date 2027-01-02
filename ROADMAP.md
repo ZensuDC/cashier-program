@@ -30,7 +30,7 @@ Tip: add a test for every feature. A project with real tests stands out on a res
 - [x] **Search products.** Add a `find <text>` command. Hint: `Catalog.search()` already exists; call it from `handle()` in `cli.py`.
 - [x] **Void a sale.** Add a `void` command that empties the cart. Hint: `cart.clear()`.
 - [x] **More products.** Add 10 more rows to `data/catalog.csv`, including a few tax-free ones.
-- [ ] **Card payments.** Add a `pay_card(total)` function in `payment.py` that charges the exact total with no change, and ask "cash or card?" in `checkout()`.
+- [x] **Card payments.** Add a `pay_card(total)` function in `payment.py` that charges the exact total with no change, and ask "cash or card?" in `checkout()`.
 
 ### Medium
 - [ ] **Percent discount.** Add `cart.apply_percent_discount(10)` and a `discount 10` command. Reject numbers below 0 or above 100. Decide: is tax charged before or after the discount? (Most stores: after.)

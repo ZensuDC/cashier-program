@@ -9,6 +9,7 @@ from .cart import Cart
 from .catalog import Catalog
 from .money import fmt
 from .payment import PaymentError, pay_cash
+from .payment import pay_card
 
 # finds data/catalog.csv no matter what folder you run it from
 DEFAULT_CATALOG = Path(__file__).resolve().parent.parent / "data" / "catalog.csv"
@@ -48,7 +49,11 @@ def checkout(cart: Cart) -> None:
     print(f"Total due: {fmt(cart.total)}")
     try:
         # not enough cash or not a number? show a message, don't crash
-        payment = pay_cash(cart.total, input("Cash given: $").strip())
+        method = input("Cash or card? ").strip().lower()
+        if method == "card":
+            payment = pay_card(cart.total, input("Card number: ").strip())
+        else:
+            payment = pay_cash(cart.total, input("Cash given: $").strip())
     except PaymentError as e:
         print(f"Payment failed: {e}")
         return
